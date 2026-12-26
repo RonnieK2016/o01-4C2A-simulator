@@ -1,0 +1,242 @@
+{
+  "parent": "184fc23b66558b3b826daedbc199d8b7425b5be4e076f826465fa875d71f7657",
+  "outer": "6d91449e16983227ecdd6db635283d5bba66aa22f322f973bc842709ef489961",
+  "preflight": "25f96a401c61b5c8d42855a0a2dce342fd78544b22d9355e8026a472867f4d19",
+  "evidence": "82f1896afd88859e54fda4e897a0091c1094ac8daffa4b072690fb46632091a6",
+  "zip": "83b3949b794492afa8b359cf75283bd897149eed6651b3bee352f544f4bb7919",
+  "files": {
+    "AppFrameworkInfo.plist": {
+      "sha256": "275c1f7273e185d2d65f8b447af25841e2be7fbdb3df89feb6324634f33ce317",
+      "size": 347
+    },
+    "AppIcon60x60@2x.png": {
+      "sha256": "19be171481dc71a0b2803ebcd01dd8b0c5fd5778dee34c0a3cabc948c225f24e",
+      "size": 862
+    },
+    "AppIcon76x76@2x~ipad.png": {
+      "sha256": "41c7d42f6e61f8fe7f30b1ffa2256aecbc9682be06d18c4a3062043e1a2e547c",
+      "size": 1226
+    },
+    "Assets.car": {
+      "sha256": "8886744b7f3d7242efa420917f41186f9f5482905f99068430aabc2452a130f5",
+      "size": 66920
+    },
+    "Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib": {
+      "sha256": "6f2e96b21c175a06c4622032d9bbe1d14b634956b7130c9290d15cd456b319d6",
+      "size": 2281
+    },
+    "Base.lproj/LaunchScreen.storyboardc/Info.plist": {
+      "sha256": "1f255d5cc53b531e3f29a9406a8df49a958e2bf9443d3e20bd8374f707f7d5c8",
+      "size": 258
+    },
+    "Base.lproj/LaunchScreen.storyboardc/UIViewController-01J-lp-oVM.nib": {
+      "sha256": "54f3637f671feba5f19e82ec4f4a7fb448bb3cfc0fb180f089aa571fc8f053e2",
+      "size": 924
+    },
+    "Base.lproj/Main.storyboardc/BYZ-38-t0r-view-8bC-Xf-vdC.nib": {
+      "sha256": "058fe138c3b415c0a5f2608c42a8d56c579bf10f7b7351bd947b1c7eca4714d9",
+      "size": 1835
+    },
+    "Base.lproj/Main.storyboardc/Info.plist": {
+      "sha256": "3e9bdaa408d1eb6ae5e989b813a8644e0a4a981202c536905de52a7291e69aa4",
+      "size": 258
+    },
+    "Base.lproj/Main.storyboardc/UIViewController-BYZ-38-t0r.nib": {
+      "sha256": "cbdd28d89423b2c9beef2b27ce2c9608d30d6c6a9d2e7679f79a53814444e53f",
+      "size": 951
+    },
+    "Frameworks/App.framework/App": {
+      "sha256": "0cbb587bf2b9d157c2837fbb49559b0c894a044389093c9541e0138af4a9b589",
+      "size": 34800
+    },
+    "Frameworks/App.framework/Info.plist": {
+      "sha256": "448bf45fc4afbdf5a384e44425f995ab5318901915a4f766809b44bed1b1930d",
+      "size": 754
+    },
+    "Frameworks/App.framework/_CodeSignature/CodeResources": {
+      "sha256": "ad75b3fd53e6418ec35defc2c7329407e55ab7ee0461338235af08f7402a874d",
+      "size": 4092
+    },
+    "Frameworks/App.framework/flutter_assets/AssetManifest.bin": {
+      "sha256": "f566cc6fccc657365c0197accf3a7d6f80f85209ff666ff774f4dcbc524aa842",
+      "size": 2
+    },
+    "Frameworks/App.framework/flutter_assets/FontManifest.json": {
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "size": 2
+    },
+    "Frameworks/App.framework/flutter_assets/NOTICES.Z": {
+      "sha256": "38ca2fa35c755b0a5d7bab65b42d3b694e12406c57071ded3207b06f8598dff4",
+      "size": 102846
+    },
+    "Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json": {
+      "sha256": "ba07184aa46f1d3f964f1858bac04f36c9705b850cfdde72abf592093be58166",
+      "size": 246
+    },
+    "Frameworks/App.framework/flutter_assets/isolate_snapshot_data": {
+      "sha256": "79dcc8adcb53566d411973a88ebef1dd19d67135f28d789edc1ca484611dd1e6",
+      "size": 11587909
+    },
+    "Frameworks/App.framework/flutter_assets/kernel_blob.bin": {
+      "sha256": "89393f8471d02ad09fd8a0b7f9f2355d10fcfa003f68fcbe3a69d25572bb869d",
+      "size": 55373480
+    },
+    "Frameworks/App.framework/flutter_assets/shaders/ink_sparkle.frag": {
+      "sha256": "08aea10aeb3064d509f926bb8a23010b920b95f46617e4fdb7c95c1c6d4fbeeb",
+      "size": 4944
+    },
+    "Frameworks/App.framework/flutter_assets/shaders/stretch_effect.frag": {
+      "sha256": "21cdf2ecc9b113671fb228620d952ebae0f102a78a39a9df89b6ebdf6aec315a",
+      "size": 4408
+    },
+    "Frameworks/App.framework/flutter_assets/vm_snapshot_data": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "Frameworks/Flutter.framework/Flutter": {
+      "sha256": "c298c208a8dfe8a98af8946bcf415c0c56ca85905913017d0896a7b24048e825",
+      "size": 43100304
+    },
+    "Frameworks/Flutter.framework/Headers/Flutter.h": {
+      "sha256": "c1f5b26a03d82c2451dbec13b8645bb56df3df3d80592f98171ba204e15d4a36",
+      "size": 921
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterAppDelegate.h": {
+      "sha256": "ebf60356f3456e2054548d873f08674ea2cdb5d7518d7530a328b5e81d867ba3",
+      "size": 2283
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterBinaryMessenger.h": {
+      "sha256": "1170e4e2dfbba82a724246abfaaf561ea63d6dc2bc7b2a210b0195b41261332f",
+      "size": 3761
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterCallbackCache.h": {
+      "sha256": "d21f7ebcae4afabf26a13b221817ecebe4ccf50a20d3cf5a7c7032de06dcc035",
+      "size": 1724
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterChannels.h": {
+      "sha256": "920d7de42def64b88e9fc29e150532ec3a15b80f55643a6aa012d59fae2e19a2",
+      "size": 18414
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterCodecs.h": {
+      "sha256": "672aa51d8b996e915ebd57a7cbd59d974ad51604bbb33232b2c4a20b269a7853",
+      "size": 15290
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterDartProject.h": {
+      "sha256": "53cabfd086edf6ae0ed8732c09d530213b49753c7c2e3865c7ed1a63cddf1fab",
+      "size": 3914
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterEngine.h": {
+      "sha256": "2f52275e6f7ea78d2f64cec81c2a1d398dc5b50b356b909de2daf1c96d2e8a25",
+      "size": 23508
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterEngineGroup.h": {
+      "sha256": "cfb8daa404297d734ef8020057a2f28209a52e3c77cbae0df127c3a4c2486dcd",
+      "size": 5208
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterHeadlessDartRunner.h": {
+      "sha256": "696d2cd8cafd5a0cc7083fc7e70bb52adcc84bb84c200426b9ed4966d25f3382",
+      "size": 4151
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterHourFormat.h": {
+      "sha256": "43848b1528212ffe441493f22e0ecf362f49ff1a645557f3ae8d15422407b6b6",
+      "size": 536
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterMacros.h": {
+      "sha256": "79b0551d265c52701b378851718ab7b6db7afbecf561b73c2954988554e80f99",
+      "size": 1823
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterPlatformViews.h": {
+      "sha256": "d1a53db8ce90729ce6669b8560e6e3f5d1a51849132a8c0f304449410745d8fe",
+      "size": 1966
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterPlugin.h": {
+      "sha256": "709fb42a1ee5d14a5dcf29cb6997326dfef1fa8d6c4d0a05b7e4b2483ed6837e",
+      "size": 19548
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterPluginAppLifeCycleDelegate.h": {
+      "sha256": "f8f327fb94838f655de9153c09022dfc9625dd3fbc0e1a7b1c89aa033a1ca0d9",
+      "size": 5318
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterSceneDelegate.h": {
+      "sha256": "1bdbab65e137d7695d6b391e3ffeecbadd2dda103795f72ec47452b8b9a3fa06",
+      "size": 893
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterSceneLifeCycle.h": {
+      "sha256": "b4d90b84efbe3ce2f8db38397e312fe7f0c97d0ad7bbca8763a24b6ebf2d2217",
+      "size": 8387
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterTexture.h": {
+      "sha256": "72b8d1f8a98590c3e811e3afa9576f10db10856d567dbbe5b50cfacb09f3a677",
+      "size": 2308
+    },
+    "Frameworks/Flutter.framework/Headers/FlutterViewController.h": {
+      "sha256": "bebad7a723a607d47b393983efed7713f7a0c795c2f844a06fe7947c7ce4706d",
+      "size": 11005
+    },
+    "Frameworks/Flutter.framework/Info.plist": {
+      "sha256": "54242879902f8dc39f57141af1407c8dd69997c14fb1778f12427b571303ae58",
+      "size": 1076
+    },
+    "Frameworks/Flutter.framework/Modules/module.modulemap": {
+      "sha256": "d158eb891a59ec065968fff498c00f3093e18ba2e8301e0c857ccbe63db8b46b",
+      "size": 95
+    },
+    "Frameworks/Flutter.framework/PrivacyInfo.xcprivacy": {
+      "sha256": "9f95d7e7862a4b56b66ed926bd6d622d2a6545a827d19847278b438d571d4212",
+      "size": 845
+    },
+    "Frameworks/Flutter.framework/_CodeSignature/CodeResources": {
+      "sha256": "a9016ab4bb2cf974d9dc8b0658ee873cc8a78f0a6fb9abbdf3672a02a933dc30",
+      "size": 7070
+    },
+    "Frameworks/Flutter.framework/icudtl.dat": {
+      "sha256": "325a86063d26334c2eabe1743cea073b612540fbf3d8fc2ef0b5708e3763a8c7",
+      "size": 864880
+    },
+    "Frameworks/objective_c.framework/Info.plist": {
+      "sha256": "7896b09dbca92969d6c9b95d57fd87c2c18b2a65d0d9b5216166bfd669f372c8",
+      "size": 791
+    },
+    "Frameworks/objective_c.framework/_CodeSignature/CodeResources": {
+      "sha256": "436838fb0c5317621b3e3f98c49720685f57e2a033c95d72e32549f859c2684a",
+      "size": 1798
+    },
+    "Frameworks/objective_c.framework/objective_c": {
+      "sha256": "c2da7eea574102d75ce3f543033cb29cc53a07e8d39a851c2183ce7858e57b8f",
+      "size": 275536
+    },
+    "Frameworks/sqlite3.framework/Info.plist": {
+      "sha256": "5824bf864552e3a22c1c132624193c00a36fde0bd3d151482605a69d634eb790",
+      "size": 779
+    },
+    "Frameworks/sqlite3.framework/_CodeSignature/CodeResources": {
+      "sha256": "efa590d25b3631f6268c07b18e26cd7ba522a353f7a78d8af40ed881dcf25d68",
+      "size": 1798
+    },
+    "Frameworks/sqlite3.framework/sqlite3": {
+      "sha256": "9a71f89fa4859cfb1c4a3e302d28f193e6b832e02c145327b8e34abc3df500b8",
+      "size": 1739536
+    },
+    "Info.plist": {
+      "sha256": "9d4910c84f82b4c1d2cac651184a77e84e6521b31e2450349e99007f8f599475",
+      "size": 2043
+    },
+    "PkgInfo": {
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+      "size": 8
+    },
+    "Runner": {
+      "sha256": "a2a544f82137fc3fd247db7a27b6992b7a656dece4b19d0b9da6541784c4d4a5",
+      "size": 40344
+    },
+    "Runner.debug.dylib": {
+      "sha256": "88fa9d5717e2b0a9895e8a1b45ec2bbe022c38821483e38fc518647c41822f31",
+      "size": 124592
+    },
+    "__preview.dylib": {
+      "sha256": "4a7666c62f148317f2310a772bc2162513d921f42de363cd54b0c1aeb25487b5",
+      "size": 16752
+    }
+  },
+  "bundle": "org.example.o01.o01FlutterFeasibility"
+}
