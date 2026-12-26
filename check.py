@@ -6,6 +6,25 @@ runtime='com.apple.CoreSimulator.SimRuntime.iOS-27-1'
 rt=[dict(identifier=runtime,isAvailable=True,version='27.1')]
 dev={runtime:[dict(deviceTypeIdentifier='com.apple.CoreSimulator.SimDeviceType.iPhone-17',isAvailable=True)]}
 class Tests(unittest.TestCase):
+ def test_specialized_runtime(self):
+  k=runtime+'-iPhone19-4'
+  self.assertRaises(ValueError,a.choose,[dict(rt[0],identifier=k)],{k:dev[runtime]})
+ def test_duo_only(self):
+  self.assertRaises(ValueError,a.choose,rt,{runtime:[dict(dev[runtime][0],deviceTypeIdentifier='com.apple.CoreSimulator.SimDeviceType.iPhone-Duo')]})
+ def test_scoped_calls(self):
+  with patch.object(a,'sim') as sim:
+   a.boot_and_install('test-udid','Runner.app')
+   self.assertEqual([c.args[1] for c in sim.call_args_list],['boot','bootstatus','install'])
+   self.assertTrue(all(c.args[2]=='test-udid' for c in sim.call_args_list))
+ def test_timeout_stops(self):
+  with patch.object(a,'sim',side_effect=[None,TimeoutError()]) as sim:
+   self.assertRaises(TimeoutError,a.boot_and_install,'test-udid','Runner.app')
+   self.assertEqual(sim.call_count,2)
+ def test_install_once(self):
+  with patch.object(a,'sim',side_effect=[None,None,TimeoutError()]) as sim:
+   self.assertRaises(TimeoutError,a.boot_and_install,'test-udid','Runner.app')
+   self.assertEqual(sim.call_count,3)
+ def test_boot_failure_archive(self):self.simulate('bootstatus')
  def test_zip(self):a.verify_zip(a.archive)
  def test_missing(self):
   d=a.contract['files'].copy();d.pop('Runner')

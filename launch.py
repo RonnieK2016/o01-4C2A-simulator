@@ -31,12 +31,12 @@ def choose(runtimes,devices):
  choices=[]
  for r in runtimes:
   k=r['identifier']
-  if not r.get('isAvailable') or not k.startswith('com.apple.CoreSimulator.SimRuntime.iOS-27-'):continue
+  if not r.get('isAvailable') or not re.fullmatch(r'com[.]apple[.]CoreSimulator[.]SimRuntime[.]iOS-27-[0-9]+(?:-[0-9]+)?',k):continue
   for d in devices.get(k,[]):
    t=d.get('deviceTypeIdentifier','')
-   if d.get('isAvailable') and '.iPhone-' in t:
+   if d.get('isAvailable') and t=='com.apple.CoreSimulator.SimDeviceType.iPhone-17':
     choices.append((tuple(map(int,r['version'].split('.'))),t,k))
- check(choices,'No available iOS 27 iPhone template')
+ check(choices,'No available standard iOS 27 iPhone 17 template')
  return max(choices)[1:]
 commands=[]
 def cmd(name,*args,required=True,timeout=100):
@@ -53,9 +53,16 @@ def cmd(name,*args,required=True,timeout=100):
 def sim(label,*args,**kw):return cmd(label,'xcrun','simctl',*args,**kw)
 def same_process(ps,pid):
  return any(re.match(r'^\s*'+str(pid)+r'\s+',l) and 'Runner.app/Runner' in l for l in ps.splitlines())
+def boot_and_install(udid,path):
+ # Never repeat an uncertain installation. Use only the newly created device.
+ sim('boot','boot',udid,timeout=180)
+ sim('bootstatus','bootstatus',udid,timeout=600)
+ sim('install','install',udid,path,timeout=300)
+
 def main():
+ commands.clear()
  out.mkdir(exist_ok=True);check(not list(out.iterdir()),'fresh evidence directory required')
- state=dict(state='INCOMPLETE',started=datetime.datetime.now(datetime.timezone.utc).isoformat(),environment={k:os.getenv(k) for k in ['GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','RUNNER_ARCH','ImageOS','ImageVersion']})
+ state=dict(revision='4C2A-R1',state='INCOMPLETE',started=datetime.datetime.now(datetime.timezone.utc).isoformat(),environment={k:os.getenv(k) for k in ['GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','RUNNER_ARCH','ImageOS','ImageVersion']})
  write('status.json',state);udid=None
  try:
   write('inputs.json',{k:sha((root/k).read_bytes()) for k in ['launch.py','contract.json','.github/workflows/ios42.yml','simulator-app.zip']})
@@ -78,15 +85,12 @@ def main():
     cmd('load-'+str(i),'xcrun','otool','-l',path/k)
    new=sim('create','create','O01-4C2A-'+os.environ['GITHUB_RUN_ID'],device,runtime)
    check(re.fullmatch('[A-Fa-f0-9-]{36}',new),'UDID');udid=new;state['udid']=udid
-   sim('boot','boot',udid);sim('bootstatus','bootstatus',udid,timeout=420)
-   sim('target','list','devices','-j')
-   guest=sim('guest-arch','spawn',udid,'uname','-m',required=False)
-   if commands[-1]['code']==0:check(guest=='arm64','guest architecture')
-   sim('install','install',udid,path,timeout=180)
-   dest=Path(sim('installed-path','get_app_container',udid,bid,'app'))
+   write('status.json',state)
+   boot_and_install(udid,path)
+   dest=Path(sim('installed-path','get_app_container',udid,bid,'app',timeout=180))
    check(dest.is_absolute() and dest.name=='Runner.app' and dest.is_dir(),'app path')
    inventory(dest,'installed')
-   reply=sim('launch','launch',udid,bid)
+   reply=sim('launch','launch',udid,bid,timeout=180)
    m=re.search(re.escape(bid)+r':\s*(\d+)',reply);check(m,'launch PID')
    pid=m[1];state['pid']=pid
    for i in (1,2):
@@ -96,12 +100,14 @@ def main():
     check(same_process(ps,pid),'Runner process not observed')
     check((out/('screen-'+str(i)+'.png')).read_bytes().startswith(b'\x89PNG'),'screenshot')
    inventory(dest,'postlaunch')
+   guest=sim('guest-arch','spawn',udid,'uname','-m',required=False,timeout=45)
+   if commands[-1]['code']==0:check(guest=='arm64','guest architecture')
    state['state']='REVIEW_REQUIRED'
  except BaseException:
   (out/'failure.txt').write_text(traceback.format_exc());traceback.print_exc()
  finally:
   if udid:
-   sim('log','spawn',udid,'log','show','--last','3m','--style','compact','--predicate','process == "Runner" OR eventMessage CONTAINS "'+bid+'"',required=False,timeout=60)
+   if any(x['name']=='install' for x in commands):sim('log','spawn',udid,'log','show','--last','3m','--style','compact','--predicate','process == "Runner" OR eventMessage CONTAINS "'+bid+'"',required=False,timeout=60)
    sim('shutdown','shutdown',udid,required=False,timeout=60)
   state['finished']=datetime.datetime.now(datetime.timezone.utc).isoformat();write('status.json',state)
   write('manifest.json',{f.name:sha(f.read_bytes()) for f in out.iterdir() if f.is_file()})

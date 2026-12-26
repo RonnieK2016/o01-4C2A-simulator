@@ -1,4 +1,4 @@
-name: O01 4C2A iOS simulator launch
+name: O01 4C2A R1 iOS simulator launch
 on:
   workflow_dispatch:
 permissions:
@@ -6,7 +6,7 @@ permissions:
 jobs:
   launch:
     runs-on: xcode-27
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -19,7 +19,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: evidence-4C2A-simulator
+          name: evidence-4C2A-R1-simulator
           path: evidence/
           if-no-files-found: error
           retention-days: 7
